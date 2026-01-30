@@ -1,0 +1,1100 @@
+@charset "UTF-8";
+
+/* 共通部分
+------------------------------- */
+html {
+    font-size: 100%;
+    /*ブラウザの初期フォントサイズを基準にする*/
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Zen Maru Gothic", sans-serif;
+
+    /*MacとiPhoneのブラウザのサファリは
+    フォントの初期設定が明朝体なので、ゴシック体
+    を指定した*/
+    
+    line-height: 1.7;
+    /*ページ全体の文字の行間を1.7倍開けた*/
+    
+    color: #432;
+    /*ページ全体の文字の色を指定した*/
+
+    font-weight: 400;
+    font-style: normal;
+    }
+
+.fv{
+    background: #fff;
+    animation: fvFade 1.5s ease forwards;
+}
+
+@keyframes fvFade{
+    from{
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-title {
+    font-family: 'Cherry Bomb One', cursive;
+} 
+
+a {
+    text-decoration: none;
+    /*ページ全体のリンクの文字下線を外した*/
+}
+
+img {
+    max-width: 100%;
+    /* HTMLの画像サイズが大きくても、親要素のサイズを超えない設定 */
+}
+
+/* レイアウト */
+.wrapper {
+    max-width: 1120px;
+    /* コンテンツの最大幅を1120pxに制限
+        max-widthとwidthの違い：
+        width: 1120px → 画面が狭くても必ず1120px（はみ出る可能性）
+        max-width: 1120px → 画面が1120px以下の時は画面幅に合わせる
+    */
+    
+    margin: auto;
+    /* 左右のマージンを自動調整（中央揃え）
+        margin: auto の仕組み：
+        左右の余白を自動で等分することで要素を中央に配置
+    */
+    
+    padding: 0 1.5rem;
+    /* 左右に1.5remの余白を追加
+        paddingとmarginの違い：
+        padding → 要素の内側の余白（背景色も適用される）
+    margin → 要素の外側の余白（背景色は適用されない） */
+}
+.align-center {
+    text-align: center;
+    /* テキストを中央揃えにする */
+}
+
+.cherry-bomb-one-regular {
+  font-family: "Cherry Bomb One", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+/* 見出しのフォント */
+
+/* 見出し */
+.font-english {
+    font-family: 'Philosopher', sans-serif;
+    /* 英語フォントPhilosopherを使用 */
+    font-weight: normal;
+    /* 英語フォントPhilosopherの太さを標準にした */
+}
+
+.page-title, 
+.heading-large,
+.heading-medium {
+    font-size: 3rem;
+    /*初期フォント16pxの3倍の大きさ*/
+    text-align: center;
+    /*文字を中央揃えにした*/
+}
+
+.page-title {
+    margin-top: 2rem;
+    /*外余白の上を２文字分開けた*/
+    line-height: 1.4;
+    /*行間を1.4倍開けた*/
+}
+
+.heading-large {
+    margin: 48px auto 50px;
+    /*外余白の下を1文字分開けた*/
+    white-space: nowrap;
+}
+
+/* iframe */
+iframe {
+    width: 100%;
+}
+
+/* ヘッダー
+------------------------------- */
+.page-header {
+    padding: 0.5rem 0;
+    display: flex;
+}
+
+.page-header  nav{
+    margin-left: 40px;
+}
+
+.main-nav {
+    display: flex;
+    /*縦に並んでいたメニュー部分を横に並ばせた*/
+    flex-direction: column;
+    justify-content: flex-start;
+    /*左寄せの設定*/
+    list-style: none;
+    /*メニュー部分の順不同リストの・を消した*/
+    font-size: 1.5rem;
+    gap: 2.5rem;
+    /*メニュー部分の間隔を開けた*/
+    font-family: "Zen Maru Gothic", sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+.main-nav a {
+    color: #2b2a2a;
+    text-shadow: 0 3px 3px rgba(0, 0, 0, 0.2);
+}
+
+.main-nav a:hover {
+	display:block; /* transformが効かなくなるので、ホバー時にブロック要素とする */
+	color: rgb(170, 225, 243); /* ホバー時の文字色を水色に変更 */
+	transition: .5s; /* 0.5秒のトランジション（変化）効果を設定 */
+	transform: translateY(-2px); /* ホバー時に要素を2px上に移動 */
+}
+
+/* ヘッダーカバー画像
+------------------------------- */
+.cover {
+    height: 800px;
+    /*.cover部分の高さ指定*/
+    
+    background-size: cover;
+    /*背景画像を縦横比率を守ったままボックス全体を覆う設定*/
+    
+    background-position: center bottom;
+    /*背景画像の表示位置を左右中央、下揃えの設定*/
+    
+}
+
+.sub-cover{
+        background-size: cover;
+        background-position: center bottom;
+        height: 500px;
+        margin-bottom: 4rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+/* HOME
+------------------------------- */
+.cover-home {
+    display: flex;
+    height: 100vh;
+    border-radius: 24px 0 0 24px; /* 角丸 */
+    overflow: hidden;
+    margin: 0;
+}
+
+.about-top{
+    background: #fff;
+    padding: 120px 0;
+}
+
+.about-inner{
+    max-width: 100%;
+    margin: 0 ;
+    padding: 0 5%;
+    display: flex;
+    grid-area: 100px;
+    align-items: center;
+}
+
+.about-top .about-inner{
+    display: flex;
+    gap: 80px;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.about-top .about-inner img{
+    width: 50%;
+    height: auto;
+    object-fit: contain;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    border-radius: 4px;
+}
+
+.about-top .about-text{
+    max-width: 600px;
+    width: auto;
+    padding: 0 40px;
+}
+
+.about-top .about-text p{
+    line-height: 1.8;
+    max-width: none; /* 本文の幅を制限 */
+}
+
+.about-text p+p{
+    margin-top: 1.5rem;
+}
+
+.name{
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+.cover-left{
+    width: 35%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 60px;
+    position: relative;
+    z-index: 2; /* 写真より前に出す */
+}
+
+.page-title{
+    font-size: 32px;
+    letter-spacing: 0.05em;
+}
+
+.cover-right{
+    width: 100%;
+    background-image: url(../images/cover-home-l-new.jpg);
+    background-repeat: no-repeat;
+    background-position: right;
+    background-size: cover; /* 伸びない */
+    position: relative;
+    z-index: 1;
+    border-radius: 24px 0 0 24px;
+    overflow: hidden;
+}
+/* 写真を少し薄くする */
+.cover-right::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.25); /* 数字で調整 */
+  border-radius:24px 0 0 24px;
+}
+
+/*TOP３つの作品 */
+.Works{
+    margin-bottom: 8rem;
+}
+
+.works-list{
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+}
+
+.items3{
+    width: 300px;
+    text-align: center;
+}
+
+/* 3つの画像 */
+.items3 img{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;/* 崩れ防止 */
+}
+
+.about {
+    max-width: 736px;
+    /*.aboutの最大幅を736pxまでで制限*/
+    padding: 0 1.5rem;
+    /*.aboutの左右の内余白の設定*/
+    margin: 3rem auto 0;
+    /*.aboutの左右の外余白の上3文字、左右自動、下0の余白*/
+}
+
+.about p {
+    margin-bottom: 3rem;
+}
+
+.align-center {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  /* 上 → 下に並ぶ
+横方向に余白が生まれる */
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.view-more {
+    display: inline-block;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    color: #333;
+    border-bottom: 1px solid #333;
+    padding-bottom: 2px;
+    margin-left: 0; /* 左の余ったスペースを全部自分の左に押し付ける */
+    transition: color .5s, transform .5s;
+}
+/* ボタンを消してこれにした */
+
+.view-more:hover{
+    color: #432;
+    transform: translateY(-2px);
+}
+.view-more-container{
+    text-align: right;
+    width: 100%;
+    margin-top: 20px;
+}
+/* NEWS
+------------------------------- */
+
+.cover-news {
+    background-image: url(../news/images/cover-news-l.svg);
+}
+
+/* 記事部分 */
+.post {
+    margin-bottom: 3rem; /* 記事の下部に3remの余白を追加 */
+}
+.post-title {
+    font-weight: normal; /* フォントの太さを標準に設定 */
+    margin-bottom: 1.25rem; /* 下部に1.25remの余白を追加 */
+}
+.post-info {
+    display: flex; /* フレックスボックスレイアウトを使用 */
+    gap: 1rem; /* 子要素間に1remの間隔を設定 */
+    margin-bottom: 2rem; /* 下部に2remの余白を追加 */
+}
+.post-cat {
+    display: flex; /* フレックスボックスレイアウトを使用 */
+    gap: .5rem; /* 子要素間に0.5remの間隔を設定 */
+    list-style: none; /* リストの点や番号を削除 */
+}
+.post-cat a {
+    color: #432; /* リンクの文字色を暗い茶色に設定 */
+    background-color: #faf7f0; /* 背景色をベージュに設定 */
+    border-radius: 8px; /* 角を8pxの丸みを付ける */
+    font-size: .875rem; /* フォントサイズを0.875rem（約14px）に設定 */
+    padding: .5rem .75rem; /* 内側の余白を上下0.5rem、左右0.75remに設定 */
+}
+.post-cat a:hover {
+    background-color: #c9c2bc; /* ホバー時の背景色を薄い茶色に変更 */
+}
+.post-date {
+    font-size: .875rem; /* フォントサイズを0.875rem（約14px）に設定 */
+}
+.post-thumbnail {
+    border-radius: 16px; /* 角を16pxの丸みを付ける */
+    margin-bottom: 1.5rem; /* 下部に1.5remの余白を追加 */
+}
+.post p {
+    margin-bottom: 1.5rem; /* 段落の下部に1.5remの余白を追加 */
+    line-height: 2; /* 行間を文字の2倍に設定 */
+}
+
+/* 作品の見た目 */
+.lightbox{
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* 表示された状態 */
+.lightbox.lightbox.active{
+    display: flex;
+}
+
+/* 中の画像 */
+.lightbox img{
+    max-width: 90%;
+    max-height: 80vh;
+    border-radius: 12px;
+}
+/* 作品の写真·見た目 */
+.Web-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* スマホ用 */
+    gap: 30px;
+    width: 100%;
+    margin-top: 2rem;
+    margin-bottom: 4rem;
+}
+
+.Works-items {
+    background: #fff;
+    padding: 0 !important; /* 内側の余白を0にして画像で埋める */
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* 画像が角からはみ出さないようにする */
+    transition: transform 0.3s ease;
+}
+
+.Works-items a{
+    display: block;/* ボックス全体をリンクにする */
+    text-decoration: none;
+    color: inherit;
+}
+
+.Works-items img {
+    width: 100% !important;
+    height: 250px !important; /* 高さを強制的に固定して揃える */
+    object-fit: contain !important; /* 隙間なく枠を埋める */
+    display: block;
+}
+
+.works-title {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: #432;
+    display: block; 
+}
+
+.Works h3{
+    font-size: 1.75rem;
+    margin-bottom: 2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #432;
+    display: inline-block;
+}
+
+.read-more{
+    font-size: 0.8rem;
+    color: #0bd;
+    text-decoration: underline;
+}
+
+/* サイドバー */
+.side-menu {
+    list-style: none; /* リストの点や番号を削除 */
+    text-align: center; /* テキストを中央揃えにする */
+    margin-bottom: 4rem; /* 下部に4remの余白を追加 */
+}
+.side-menu li {
+    border-bottom: 1px solid #c9c2bc; /* 各項目の下に1pxの実線の境界線を追加 */
+}
+.side-menu a {
+    color: #432; /* リンクの文字色を暗い茶色に設定 */
+    display: block; /* ブロック要素として表示（全幅でクリック可能） */
+    padding: 1rem; /* 内側に1remの余白を追加 */
+}
+.side-menu a:hover {
+    color: #0bd; /* ホバー時の文字色を水色に変更 */
+}
+
+
+/* MENU
+------------------------------- */
+.cover-menu{
+    background-image: url(../news/images/cover-news-l.svg);
+    /* メニューページカバー画像を設定 */
+}	
+
+.cover-menu::after{
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 180px;
+        background: linear-gradient(to bottom,rgba(255,255,255,0),#fff);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+.grid{
+    gap: 2rem 1.5rem;
+    /* 各ボックスの隙間(gap)の間隔
+    1つ目が行間（上下）、2つ目が列間（縦横） */
+    grid-template-columns:repeat(1,1fr) ;
+    /* grid-template-columnsはgridレイアウトで2列のマス目を作って、2回繰り返し1frで均等な余白 */
+    /* （1,1fr）の最初の1は写真のレイアウトを縦に1列にした←スマホ用にアレンジ */
+    text-align: center;
+    gap: 2rem;
+}
+
+.license{
+    margin-bottom: 5rem;
+}
+
+.license-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.card1,.card3,.card4,.card5 {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.1);
+    text-align: center;
+    line-height: 1.6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* flexがないと真ん中にならない */
+}
+
+.card2 {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.1);
+    text-align: center;
+    line-height: 1.6;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile{
+    display: flex;
+    gap: 2rem;
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.profile p {
+    line-height: 1.8;
+    margin-bottom: 3rem; 
+}
+
+.skill-img{
+    width: 100px;
+    height: auto;
+    margin: 2rem;
+}
+
+.skill-set{
+    margin: 5rem;
+}
+/* CONTACT
+------------------------------- */
+
+.cover-contact {
+    background-image: url(../news/images/cover-news-l.svg); /* コンタクトページのカバー画像を設定 */
+}
+
+.cover-contact::after{
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 180px;
+        background: linear-gradient(to bottom,rgba(255,255,255,0),#fff);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+      form{
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    form p {
+        margin-bottom: 1rem;
+    }
+
+    form label{
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+
+   input,textarea {
+  width: 100%;
+  max-width: 400px;
+  padding: 0.6rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin: 0 auto;   /* ←これを追加 */
+  display: block;   /* ←これも重要 */
+    }
+
+    input[type="submit"] {
+  margin-top: 1rem;
+  background: #6b4f3f;
+  color: #fff;
+  border: none;
+  padding: 0.7rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+input[type="submit"]:hover {
+  opacity: 0.8;
+}
+
+
+/* フッター
+------------------------------- */
+.page-footer {
+    background-size: cover;
+    /*背景画像を縦横比率を守ったままボックス全体を覆う設定*/
+    background-position: center;
+    /*背景画像の表示位置を左右中央揃えの設定*/
+    padding-top:12rem;
+}
+
+.info {
+    width: 100%;
+    max-width:544px;
+    margin: auto;
+    padding: 0 1.5rem;
+    border-spacing: 0;
+    /*テーブルのセルの間隔を外した*/
+    margin-bottom: 1rem;
+    /* なんかリストとボタンかぶってたから隙間あけた */
+}
+
+.info th,
+.info td {
+    border-bottom: 1px solid #c9c2bc;
+    /*テーブルの各セルの下に1pxの実線を設定*/
+    padding: 1rem 0;
+}
+
+.info th {
+    text-align: left;
+    /*フッター内の表の表の見出しの文字を左揃え*/
+    font-weight: normal;
+    /*表の見出しは太文字になるので初期化した*/
+    padding: 1rem;
+}
+
+.info td {
+    padding: 1rem 0;
+}
+
+.copyright {
+    background-color: #432;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 6rem;
+    color: #fff;
+}
+
+/*  レスポンシブ　タブレット向け（画面幅600px以上1023以下に適用）
+------------------------------- */
+@media (min-width: 600px) and (max-width:1023px){
+    .grid{
+    gap: 3rem 2rem;
+    grid-template-columns:repeat(2,1fr) ;
+    /* タブレット向けに商品のレイアウトは2列 */
+}
+.about-inner {
+    gap: 60px;
+    padding: 0 40px;
+  }
+
+  .about-image img {
+    width: 700px;
+    height: 800px;
+  }
+}
+
+/* NEWSページのPC向けのレスポンシブ */
+
+    .cover-news {
+        background-image: url(../news/images/cover-news-l.svg); /* ニュースページのカバー画像を大きいサイズに変更 */
+        background-position: center bottom;
+        background-size: cover;
+        position: relative;
+        height: 60vh;
+        overflow: hidden;
+    }
+    .cover-news::after{
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 180px;
+        background: linear-gradient(to bottom,rgba(255,255,255,0),#fff);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .page-title.font-english{
+       position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+        z-index: 2;
+        color: #432;
+        text-align: center;
+        margin: 0;
+    }
+
+    .news-contents {
+        display: block; /* フレックスボックスレイアウトを使用 */
+    }
+    .post {
+        width: 100% !important; /* 記事エリアの幅を70%に設定
+                   %とpxの使い分け：
+                   % → 親要素に対する割合（レスポンシブ）
+                   px → 固定サイズ（画面サイズが変わっても同じサイズ）
+                   rem → ルート要素のフォントサイズに対する倍率 */
+    }
+    .sidebar {
+        width: 22%; /* サイドバーの幅を22%に設定 */
+        display: none;
+    }
+    .sidebar .heading-medium {
+        line-height: 1; /* 行間を文字の1倍に設定 */
+        margin-bottom: 1rem; /* 下部に1remの余白を追加 */
+    }
+
+/* レスポンシブ　PC向け（画面幅1024px以上の場合に適用）
+------------------------------- */
+@media (min-width: 1024px) {
+    /* 見出し */
+    .page-title {
+        font-size: 5rem; /* ページタイトルのフォントサイズを5rem（約80px）に変更 */
+    }
+    .heading-large {
+        font-size: 4rem; /* 大見出しのフォントサイズを4rem（約64px）に変更 */
+    }
+    .post-title {
+        font-size: 2rem; /* 記事タイトルのフォントサイズを2rem（約32px）に変更 */
+    }
+
+    /* ヘッダー */
+    .page-header {
+        display: flex; /* フレックスボックスレイアウトを使用 */
+        justify-content: flex-start;
+        gap: 40px;
+        padding-top: 1.5rem; /* 上部の内側余白を1.5remに変更 */
+        position: relative;  /* ナビ固定にしない */
+    }
+    .main-nav {
+        font-size: 2rem; /* ナビゲーションのフォントサイズを2rem（約32px）に変更 */
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+    }
+
+    .about-top .about-inner{
+        max-width: none;
+    }
+
+    .about-top .about-inner{
+        display: flex;
+        align-items: center;
+        gap: 80px;
+        max-width: 1120px;
+        margin: 0 auto;
+    }
+
+    /* 画像サイズ */
+    .about-image{
+        flex: 0 0 320px;
+    }
+
+    /* テキスト */
+    .about-text{
+        flex: 1;
+        min-width: 0;
+    }
+
+    .about-top .align-center {
+      max-width: none;
+      width: auto;
+  }
+    /* ヘッダーカバー画像 */
+    .sub-cover {
+        height: 400px; /* サブカバーの高さを400pxに変更 */
+        margin-bottom: 6rem; /* 下部の余白を6remに変更 */
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cover-contact::after{
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 180px;
+        background: linear-gradient(to bottom,rgba(255,255,255,0),#fff);
+        pointer-events: none;
+        z-index: 1;
+    }   
+
+    .sub-cover::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 180px; /* ぼかしの高さ */
+    background: linear-gradient(to bottom, rgba(255,255,255,0), #fff);
+    pointer-events: none;
+    z-index: 1;
+}
+    /* HOME */
+    .cover-home {
+        background-image: url(../news/images/cover-news-l.svg);
+    }
+
+    .cover-home::after{
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 180px;
+        background: linear-gradient(to bottom,rgba(255,255,255,0),#fff);
+        pointer-events: none;
+        z-index: 1;
+    }    
+    .about {
+        margin: 4rem auto 0; /* 上部の余白を4remに変更 */
+    }
+
+
+/* news */
+    /* 作品の詳細ページ */
+/* 全体の並び */
+/* 画像と説明を横並びにする */
+.flex-container{
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* 上側で高さ揃える */
+    gap: 60px;
+    padding: 50px 20px;
+}
+
+@media screen and (orientation: portrait) {
+    .flex-container {
+        flex-direction: column!important;
+    }  
+}
+
+/* 右の詳細エリア */
+.description{
+    flex: 1;
+    display: flex;
+    flex-direction: column; /* ボックスを縦に並べる */
+    gap: 20px;
+}
+
+/* 枠線付きボックス */
+.info-box{
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* ラベル */
+.label{
+    display: inline-block;
+    background-color: rgb(243, 214, 244);
+    color: #432;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.img-box{
+    position: relative;
+    padding-top: 40px;
+    flex-shrink: 0; /* 画面が文字に押されて潰れるのを防ぐ */
+}
+
+.info-text{
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.main-title{
+    position: absolute; /* 画面に対して浮かせる */
+    top: 0;
+    left: 20px;
+    z-index: 10;
+    font-size:32px;
+}
+
+.main-title::after{
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    height: 2px;
+    left: -10px;
+    width: calc(100%+20px);
+    background-color: #333;
+}
+/* 画像 */
+.morepage-img {
+    display: block;
+    max-height: 80vh;
+    width: auto;
+    object-fit: contain; /* 枠内収まるように */
+    margin-top: 50px;
+}
+/* ハンドクリームの画像 */
+.morepage-img-hand{
+    display: block;
+    max-height: 80vh;
+    width: auto;
+    object-fit: contain; /* 枠内収まるように */
+    transform: rotate(10deg); /* 画像を右斜めに傾けた */
+}
+/* ハンドクリームのポスター */
+.morepage-img-handposter{
+    display: block;
+    max-height: 80vh;
+    width: auto;
+    object-fit: contain; /* 枠内収まるように */
+    margin-top: 130px;;
+}
+
+/* 進級展のポスター */
+.morepage-img-PEposter {
+    display: block;
+    max-height: 80vh;
+    width: auto;
+    object-fit: contain; /* 枠内収まるように */
+    margin-top: 80px;/* ちょっと下にずらした */
+}
+
+/* 歯医者 */
+.morepage-img-dentaru{
+    display: block;
+    max-height: 90vh;
+    width: auto;
+    object-fit: contain;
+    margin-top: 130px;
+}
+
+.morepage-img-BCcard{
+    display: block;
+    width: 400px;
+    height: auto;
+    margin-top: 50px;
+    object-fit: contain;
+}
+
+/* 戻るボタン */
+.back-btn{
+    text-align: center;
+    margin-top:100px;
+    margin-bottom: 100px;
+}
+
+.back{
+    display: inline-block;
+    padding: 15px 50px;
+    border: 1px solid #e47ee3;
+    color: #333;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+    
+.back:hover{
+    background-color: rgb(178, 123, 230);
+    color: #fff;
+}
+
+/* MENU */
+.Web-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 40px 60px !important;
+        width: 100% !important;
+        max-width: 1400px !important; /* 1120pxより大きくすることで左右の余白が減る */
+        margin: 0 auto !important;
+    }
+.cover-menu{
+    background-image: url(../menu/images/cover-menu-l.svg);
+    /* ヘッダーの背景画像をPC向けの画像に設定 */
+    background-position: center bottom;
+    background-size: cover;
+    position: relative;
+    height: 60vh;
+    overflow: hidden;
+}	
+
+.cover-menu::after{
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 180px;
+        background: linear-gradient(to bottom,rgba(255,255,255,0),#fff);
+        pointer-events: none;
+        z-index: 1;
+    }
+/* CONTACTページのPC向けのレスポンシブ */
+
+    .cover-contact {
+        background-image: url(../news/images/cover-news-l.svg); /* コンタクトページのカバー画像を大きいサイズに変更 */
+    }
+
+    .location-info{
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+/* フッター */
+    .page-footer{
+        padding-top: 12rem;
+    }
+    .info th {
+        padding-left: 2.5rem;
+    }
+}
+  
+.page-footer {
+  text-align: center;
+}
+
+    
+.lightbox{
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+ }   
+
+.lightbox.active{
+    display: flex;
+ }
+
+.lightbox img{
+    max-width: 90%;
+    max-height: 80vh;
+    border-radius: 12px;
+ }
+   
+.lightbox -close{
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    columns: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+ }
+
+
+
